@@ -2,7 +2,6 @@
 #include <cmath>
 
 
-
 //frc gamefield is 3.9624m
 
 class trajectorycalculator{
@@ -161,10 +160,11 @@ class trajectorycalculator{
 
 int main() {
 
-    trajectorycalculator calc(5670, 3, 60);
+    //trajectorycalculator calc(5670, 3, 60);
     
-    //trajectorycalculator calc;
+    trajectorycalculator calc;
     calc.CalculateTrajectory();
     
+
     return 0;
 }
