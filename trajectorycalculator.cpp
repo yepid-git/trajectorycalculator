@@ -54,6 +54,8 @@ class trajectorycalculator{
         std::cin >> theta;
         std::cin.clear();
         std::cin.ignore(std::numeric_limits<std::streamsize>::max(),'\n');
+
+        velocity = ((RPM/60)*(0.1016*PI))*0.5 + ((RPM*2.5/60)*(0.0254*PI))*0.5;
     }
 
 
