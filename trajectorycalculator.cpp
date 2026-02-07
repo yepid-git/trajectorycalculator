@@ -3,15 +3,16 @@
 
 
 
-
+//frc gamefield is 3.9624m
 
 class trajectorycalculator{
     private:
-    const double height = 0.4127246;
+    const double initialheight = 0.4127246;
     const double g = -9.81;
     const double m = 0.445;   
     const double PI = 3.14159;
-
+    const double goalheight = 1.8288;
+    
     //adjust codrag if needed
     const double codrag = 0.4;
     const double K = 0.5*codrag*PI*0.075057*0.075057*1.225;
@@ -19,7 +20,7 @@ class trajectorycalculator{
     int RPM = 0; 
     double velocity = 0;
 
-    float efficiency = 0;
+    float efficiency = 0.85;
 
     float d = 0;
 
@@ -55,7 +56,7 @@ class trajectorycalculator{
         std::cin.clear();
         std::cin.ignore(std::numeric_limits<std::streamsize>::max(),'\n');
 
-        velocity = ((RPM/60)*(0.1016*PI))*0.5 + ((RPM*2.5/60)*(0.0254*PI))*0.5;
+        velocity = (((RPM/60)*(0.1016*PI))*0.5 + ((RPM*2.5/60)*(0.0254*PI))*0.5)*efficiency;
     }
 
 
@@ -104,7 +105,7 @@ class trajectorycalculator{
         double vx = velocity*::cos(todegrees(theta));
         double ax = -K*(vx*vx)/m; 
 
-        double posy = height;
+        double posy = initialheight;
         double vy = velocity*std::cos(todegrees(theta));
         double ay = g + K*(vy*vy)/m;
 
@@ -126,6 +127,18 @@ class trajectorycalculator{
 
             //checks
             if(posy < 0){
+                std::cout << "The ball doesn't reach the goal!" << std::endl;
+                goto end;
+            }
+
+            if(posx > d-0.1 && posx < d+0.1){
+                if(posy > goalheight - 0.1 && posy < goalheight + 0.1){
+                    std::cout << "The ball scores!" << std::endl;
+                } else {
+                    std::cout << "The ball DOESNT score!" << std::endl;
+                    std::cout << "Height of projectile: " << posy << std::endl;
+                    std::cout << "Height of goal: " << goalheight << std::endl;
+                }
                 goto end;
             }
 
@@ -137,7 +150,8 @@ class trajectorycalculator{
         }
 
         end:
-        std::cout << "final position: " << posy  << std::endl;
+        std::cout << "final calculated y-position: " << posy  << std::endl;
+        std::cout << "final calculated x-position: " << posx  << std::endl;
     }
 
 };
@@ -146,10 +160,10 @@ class trajectorycalculator{
 
 
 int main() {
-    /*
-    trajectorycalculator calc(5670, 30, 60);
-    */
-    trajectorycalculator calc;
+
+    trajectorycalculator calc(5670, 3, 60);
+    
+    //trajectorycalculator calc;
     calc.CalculateTrajectory();
     
     return 0;
