@@ -35,17 +35,17 @@ class trajectorycalculator{
 
     trajectorycalculator(){
 
-        std::cout << "Select RPM: " << std::endl;
+        std::cout << "Select RPM(<=6784): " << std::endl;
         std::cin >> RPM;
         std::cin.clear();
         std::cin.ignore(std::numeric_limits<std::streamsize>::max(),'\n');
 
-        std::cout << "Distance from Goal: " << std::endl;
+        std::cout << "Distance from Goal(<3.9624m): " << std::endl;
         std::cin >> d;
         std::cin.clear();
         std::cin.ignore(std::numeric_limits<std::streamsize>::max(),'\n');
 
-        std::cout << "Efficiency: " << std::endl;
+        std::cout << "Efficiency(0-1.0): " << std::endl;
         std::cin >> efficiency;
         std::cin.clear();
         std::cin.ignore(std::numeric_limits<std::streamsize>::max(),'\n');
