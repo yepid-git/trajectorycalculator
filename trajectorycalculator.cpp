@@ -31,6 +31,33 @@ class trajectorycalculator{
         return angle*PI/180.0;
     }
 
+
+
+    trajectorycalculator(){
+
+        std::cout << "Select RPM: " << std::endl;
+        std::cin >> RPM;
+        std::cin.clear();
+        std::cin.ignore(std::numeric_limits<std::streamsize>::max(),'\n');
+
+        std::cout << "Distance from Goal: " << std::endl;
+        std::cin >> d;
+        std::cin.clear();
+        std::cin.ignore(std::numeric_limits<std::streamsize>::max(),'\n');
+
+        std::cout << "Efficiency: " << std::endl;
+        std::cin >> efficiency;
+        std::cin.clear();
+        std::cin.ignore(std::numeric_limits<std::streamsize>::max(),'\n');
+
+        std::cout << "Angle (45-65): " << std::endl;
+        std::cin >> theta;
+        std::cin.clear();
+        std::cin.ignore(std::numeric_limits<std::streamsize>::max(),'\n');
+    }
+
+
+
     trajectorycalculator(double rotspeed, double distance, int angle){
         RPM = rotspeed;
         d = distance;
@@ -49,34 +76,23 @@ class trajectorycalculator{
 
 
 
-    void setRPM(){
-        std::cout << "Select RPM: " << std::endl;
-        std::cin >> RPM;
-        std::cin.clear();
-        std::cin.ignore(std::numeric_limits<std::streamsize>::max(),'\n');
+    /* lowk didnt need ts :/
+    void setRPM(int speed){
+        RPM = speed;
     }
 
-    void setDistance(){
-        std::cout << "Select Distance from Goal: " << std::endl;
-        std::cin >> d;
-        std::cin.clear();
-        std::cin.ignore(std::numeric_limits<std::streamsize>::max(),'\n');
+    void setDistance(double distance){
+        d = distance;
     }
 
-    void setEfficiency(){
-        std::cout << "Select Efficiency: " << std::endl;
-        std::cin >> efficiency;
-        std::cin.clear();
-        std::cin.ignore(std::numeric_limits<std::streamsize>::max(),'\n');
+    void setEfficiency(float eff){
+        efficiency = eff;
     }
 
-    void setTheta(){
-        std::cout << "Select Angle: " << std::endl;
-        std::cin >> theta;
-        std::cin.clear();
-        std::cin.ignore(std::numeric_limits<std::streamsize>::max(),'\n');
+    void setTheta(int angle){
+        theta = angle;
     }
-
+    */
 
     //a = -g + kv^2/m
     void CalculateTrajectory(){
@@ -90,7 +106,7 @@ class trajectorycalculator{
         double vy = velocity*std::cos(todegrees(theta));
         double ay = g + K*(vy*vy)/m;
 
-        float t_int = 0.1;
+        float t_int = 0.01;
         float time_elapsed = 0;
         double traveled = 0;
         
@@ -128,9 +144,10 @@ class trajectorycalculator{
 
 
 int main() {
-
+    /*
     trajectorycalculator calc(5670, 30, 60);
-
+    */
+    trajectorycalculator calc;
     calc.CalculateTrajectory();
     
     return 0;
